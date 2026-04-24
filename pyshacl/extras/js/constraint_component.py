@@ -45,24 +45,7 @@ class BoundShapeJSValidatorComponent(ConstraintComponent):
         self.bind_params()
 
     def bind_params(self):
-        bind_map = {}
-        shape = self.shape
-        for p in self.constraint.parameters:
-            name = p.localname
-            if name in self.invalid_parameter_names:
-                # TODO:coverage: No test for this case
-                raise ReportableRuntimeError("Parameter name {} cannot be used.".format(name))
-            shape_params = set(shape.objects(p.path()))
-            if len(shape_params) < 1:
-                if not p.optional:
-                    # TODO:coverage: No test for this case
-                    raise ReportableRuntimeError("Shape does not have mandatory parameter {}.".format(str(p.path())))
-                continue
-            # TODO: Can shapes have more than one value for the predicate?
-            # Just use one for now.
-            # TODO: Check for sh:class and sh:nodeKind on the found param value
-            bind_map[name] = next(iter(shape_params))
-        self.param_bind_map = bind_map
+        pass
 
     @classmethod
     def constraint_parameters(cls) -> List[URIRef]:

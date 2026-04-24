@@ -7,7 +7,7 @@ class ReportableRuntimeError(RuntimeError):
 
     @property
     def args(self):
-        return [self.message]
+        pass
 
     def __str__(self):
         return str(self.message)
@@ -23,7 +23,7 @@ class ShapeLoadError(ReportableRuntimeError):
 
     @property
     def args(self):
-        return [self.message, self.link]
+        pass
 
     def __str__(self):
         return "{}\nFor reference, see {}".format(str(self.message), str(self.link))
@@ -39,7 +39,7 @@ class RuleLoadError(ReportableRuntimeError):
 
     @property
     def args(self):
-        return [self.message, self.link]
+        pass
 
     def __str__(self):
         return "{}\nFor reference, see {}".format(str(self.message), str(self.link))
@@ -59,7 +59,7 @@ class ValidationFailure(ReportableRuntimeError):
 
     @property
     def args(self):
-        return [self.message]
+        pass
 
     def __str__(self):
         return str(self.message)
@@ -76,7 +76,7 @@ class ValidationWarning(RuntimeWarning):
 
     @property
     def args(self):
-        return [self.message, self.link]
+        pass
 
     def __str__(self):
         return "{}\nFor reference, see {}".format(str(self.message), str(self.link))
@@ -104,7 +104,7 @@ class ConstraintLoadError(ReportableRuntimeError):
 
     @property
     def args(self):
-        return [self.message, self.link]
+        pass
 
     def __str__(self):
         return "{}\nFor reference, see {}".format(str(self.message), str(self.link))
@@ -121,7 +121,7 @@ class ConstraintLoadWarning(RuntimeWarning):
 
     @property
     def args(self):
-        return [self.message, self.link]
+        pass
 
     def __str__(self):
         return "{}\nFor reference, see {}".format(str(self.message), str(self.link))

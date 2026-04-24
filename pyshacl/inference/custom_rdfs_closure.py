@@ -76,26 +76,14 @@ class CustomRDFSOWLRLSemantics(CustomRDFSSemantics, OWLRL_Semantics):
         @param subsumption_list: list of subsumptions associated to a subsumption key (ie, all datatypes that are
         superclasses of the new datatype)
         """
-        from owlrl.DatatypeHandling import AltXSDToPYTHON, use_Alt_lexical_conversions
-
-        if datatype_list:
-            datatype_list.append(uri)
-
-        if subsumption_dict and subsumption_list:
-            if subsumption_key:
-                subsumption_dict[subsumption_key] = subsumption_list
-            else:
-                subsumption_dict[uri] = subsumption_list
-
-        AltXSDToPYTHON[uri] = conversion_function
-        use_Alt_lexical_conversions()
+        pass
 
     def post_process(self):
         """Do some post-processing step. This method when all processing is done, but before handling possible
         errors (ie, the method can add its own error messages). By default, this method is empty, subclasses
         can add content to it by overriding it.
         """
-        OWLRL_Semantics.post_process(self)
+        pass
 
     def rules(self, t, cycle_num):
         """
@@ -103,25 +91,14 @@ class CustomRDFSOWLRLSemantics(CustomRDFSSemantics, OWLRL_Semantics):
         @param cycle_num: which cycle are we in, starting with 1. This value is forwarded to all local rules; it is
         also used locally to collect the bnodes in the graph.
         """
-        OWLRL_Semantics.rules(self, t, cycle_num)
-        if self.rdfs:
-            CustomRDFSSemantics.rules(self, t, cycle_num)
+        pass
 
     def add_axioms(self):
-        if self.rdfs:
-            CustomRDFSSemantics.add_axioms(self)
-        OWLRL_Semantics.add_axioms(self)
+        pass
 
     def add_d_axioms(self):
-        if self.rdfs:
-            CustomRDFSSemantics.add_d_axioms(self)
-        OWLRL_Semantics.add_d_axioms(self)
+        pass
 
     def one_time_rules(self):
         """Adds some extra axioms and calls for the d_axiom part of the OWL Semantics."""
-        for t in self.full_binding_triples:
-            self.store_triple(t)
-
-        # Note that the RL one time rules include the management of datatype which is a true superset
-        # of the rules in RDFS. It is therefore unnecessary to add those even self.rdfs is True.
-        OWLRL_Semantics.one_time_rules(self)
+        pass

@@ -103,14 +103,4 @@ class SHACLParameter(Shape):
 
     @property
     def localname(self):
-        path = self.path()
-        hash_index = path.find('#')
-        if hash_index > 0:
-            ending = path[hash_index + 1 :]
-            return ending
-        right_slash_index = path.rfind('/')
-        if right_slash_index > 0:
-            # TODO:coverage: No test for this case where path has a forwardslash separator
-            ending = path[right_slash_index + 1 :]
-            return ending
-        raise ReportableRuntimeError("Cannot get a local name for {}".format(path))
+        pass

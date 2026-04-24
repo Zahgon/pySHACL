@@ -385,7 +385,7 @@ class SPARQLConstraintComponent(CustomConstraintComponent):
     @property
     def messages(self):
         # TODO: allow messages at this SPARQLConstraintComponent level
-        return []
+        pass
 
     def make_validator_for_shape(self, shape: 'Shape'):
         """

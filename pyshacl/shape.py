@@ -140,33 +140,27 @@ class Shape(object):
 
     @property
     def is_property_shape(self):
-        return bool(self._p)
+        pass
 
     def property_shapes(self):
         # TODO:coverage: this is never used?
-        return self.sg.graph.objects(self.node, SH_property)
+        pass
 
     @property
     def deactivated(self):
-        return self._deactivated
+        pass
 
     @property
     def severity(self):
-        return self._severity
+        pass
 
     @property
     def message(self):
-        if self._messages is None:
-            return
-        for m in self._messages:
-            yield m
+        pass
 
     @property
     def name(self):
-        if self._names is None:
-            return
-        for n in self._names:
-            yield n
+        pass
 
     def __str__(self):
         try:
@@ -194,39 +188,14 @@ class Shape(object):
     @property
     def description(self):
         # TODO:coverage: this is never used?
-        if self._descriptions is None:
-            return
-        for d in self._descriptions:
-            yield d
+        pass
 
     def objects(self, predicate=None):
         return self.sg.graph.objects(self.node, predicate)
 
     @property
     def order(self):
-        order_nodes = list(self.objects(SH_order))
-        if len(order_nodes) < 1:
-            return Decimal("0.0")
-        if len(order_nodes) > 1:
-            raise ShapeLoadError(
-                "A SHACL Shape can have only one sh:order property.", "https://www.w3.org/TR/shacl-af/#rules-order"
-            )
-        order_node = next(iter(order_nodes))
-        if not isinstance(order_node, Literal):
-            raise ShapeLoadError(
-                "A SHACL Shape must be a numeric literal.", "https://www.w3.org/TR/shacl-af/#rules-order"
-            )
-        if isinstance(order_node.value, Decimal):
-            order = order_node.value
-        elif isinstance(order_node.value, int):
-            order = Decimal(order_node.value)
-        elif isinstance(order_node.value, float):
-            order = Decimal(str(order_node.value))
-        else:
-            raise ShapeLoadError(
-                "A SHACL Shape must be a numeric literal.", "https://www.w3.org/TR/shacl-af/#rules-order"
-            )
-        return order
+        pass
 
     def target_nodes(self):
         return self.sg.graph.objects(self.node, SH_targetNode)

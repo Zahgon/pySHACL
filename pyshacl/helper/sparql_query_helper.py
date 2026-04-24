@@ -64,40 +64,18 @@ class SPARQLQueryHelper(object):
 
     @property
     def shape(self):
-        return self._shape
+        pass
 
     @shape.setter
     def shape(self, newshape):
-        self._shape = newshape
-        if len(self.parameters) > 0:
-            self.bind_params()
-            self.bind_messages()
+        pass
 
     @property
     def messages(self):
-        if len(self.bound_messages) < 1:
-            return self.unbound_messages
-        return self.bound_messages
+        pass
 
     def bind_params(self):
-        bind_map = {}
-        shape = self.shape
-        for p in self.parameters:
-            name = p.localname
-            if name in invalid_parameter_names:
-                # TODO:coverage: No test for this case
-                raise ReportableRuntimeError("Parameter name {} cannot be used.".format(name))
-            shape_params = set(shape.objects(p.path()))
-            if len(shape_params) < 1:
-                if not p.optional:
-                    # TODO:coverage: No test for this case
-                    raise ReportableRuntimeError("Shape does not have mandatory parameter {}.".format(str(p.path())))
-                continue
-            # TODO: Can shapes have more than one value for the predicate?
-            # Just use one for now.
-            # TODO: Check for sh:class and sh:nodeKind on the found param value
-            bind_map[name] = next(iter(shape_params))
-        self.param_bind_map = bind_map
+        pass
 
     def bind_messages(self, param_map=None):
         # must call bind_params _before_ bind_messages
@@ -201,24 +179,7 @@ class SPARQLQueryHelper(object):
 
     @classmethod
     def _node_to_sparql_text(cls, node):
-        if isinstance(node, rdflib.Literal):
-            if isinstance(node.value, str):
-                node_text = "\"{}\"".format(node.value)
-            else:
-                node_text = str(node.value)
-            if node.language:
-                node_text = "{}@{}".format(node_text, str(node.language))
-            elif node.datatype:
-                node_text = "{}^^{}".format(node_text, cls._node_to_sparql_text(node.datatype))
-            return node_text
-        elif isinstance(node, rdflib.URIRef):
-            return "<{}>".format(str(node))
-        elif isinstance(node, rdflib.BNode):
-            # I think this works to convert a BNode to its internal id.
-            return str(node)
-        elif isinstance(node, str):
-            return node
-        raise NotImplementedError("Cannot turn that kind of node into text.")
+        pass
 
     def check_invalid_sparql(self, sparql_text, valuenode=None, extravars=None):
         has_minus = self.has_minus_regex.search(sparql_text)

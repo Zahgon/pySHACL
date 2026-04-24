@@ -166,25 +166,7 @@ class SPARQLFunction(SHACLFunction):
         return Literal(results.askAnswer)
 
     def execute_from_sparql(self, e, ctx):
-        if not e.expr:
-            raise SPARQLError("Nothing given to SPARQLFunction.")
-        params = self.get_params_in_order()
-        num_params = len(params)
-        if len(e.expr) > num_params:
-            raise SPARQLError("Too many parameters passed to SPARQLFunction.")
-        elif len(e.expr) < num_params:
-            raise SPARQLError("Too few parameters passed to SPARQLFunction.")
-        new_binds = ctx.ctx.initBindings.copy()
-        new_binds.update(ctx.ctx.bindings)
-        g = ctx.ctx.graph
-        for i, var in enumerate(e.expr):
-            var_val = ctx[var]
-            bind_name = params[i].localname
-            new_binds[bind_name] = var_val
-        if self.ask:
-            return self.execute_ask(g, new_binds)
-        else:
-            return self.execute_select(g, new_binds)
+        pass
 
     def apply(self, g):
         super(SPARQLFunction, self).apply(g)

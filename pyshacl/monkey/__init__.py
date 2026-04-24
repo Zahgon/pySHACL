@@ -36,30 +36,12 @@ def rdflib_bool_unpatch():
 
 
 def rdflib_term_ge_le_patch():
-    def __le__(term, other):
-        r = term.__lt__(other)
-        if r:
-            return r
-        try:
-            return term.eq(other)
-        except TypeError:
-            return NotImplemented
-
-    def __ge__(term, other):
-        try:
-            return term.__gt__(other) or term.eq(other)
-        except TypeError:
-            return NotImplemented
-
-    setattr(rdflib.term.Literal, "__ge__", __ge__)
-    setattr(rdflib.term.Literal, "__le__", __le__)
+    pass
 
 
 def empty_iterator():
     # noinspection PyUnreachableCode
-    if False:
-        # noinspection PyUnreachableCode
-        yield None  # type: ignore[unreachable]
+    pass
 
 
 def apply_patches():

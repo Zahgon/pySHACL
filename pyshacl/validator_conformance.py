@@ -552,23 +552,4 @@ def check_sht_result(
     sht_result_node: Union[URIRef, BNode],
     log: Union[logging.Logger, None] = None,
 ):
-    SHT = rdflib.namespace.Namespace('http://www.w3.org/ns/shacl-test#')
-    types = set(sht_graph.objects(sht_result_node, RDF_type))
-    expected_failure = sht_result_node == SHT.Failure
-    if log is None:
-        log = logging.getLogger(__name__)
-    if expected_failure and isinstance(report_graph, ValidationFailure):
-        return True
-    elif isinstance(report_graph, ValidationFailure):
-        # TODO:coverage: write a test for this
-        log.error("Validation Report indicates a Validation Failure, but the SHT entry does not expect a failure.")
-        return False
-    elif expected_failure:
-        # TODO:coverage: write a test for this
-        log.error(
-            "SHT expects a Validation Failure, but the Validation Report does not indicate a Validation Failure."
-        )
-        return False
-    if SH_ValidationReport not in types:
-        raise ReportableRuntimeError("SHT expected result must have type sh:ValidationReport")
-    return compare_validation_reports(report_graph, sht_graph, sht_result_node, log)
+    pass

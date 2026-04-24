@@ -65,21 +65,11 @@ class RuleExpandRunner(PySHACLRunType):
 
     @classmethod
     def _load_default_options(cls, options_dict: dict):
-        options_dict.setdefault('debug', False)
-        options_dict.setdefault('inference', 'none')
-        options_dict.setdefault('inplace', False)
-        options_dict.setdefault('use_js', False)
-        options_dict.setdefault('iterate_rules', False)
-        options_dict.setdefault('focus_nodes', None)
-        options_dict.setdefault('use_shapes', None)
-        if 'logger' not in options_dict:
-            options_dict['logger'] = logging.getLogger(__name__)
-            if options_dict['debug']:
-                options_dict['logger'].setLevel(logging.DEBUG)
+        pass
 
     @property
     def target_graph(self) -> Union[GraphLike, None]:
-        return self._target_graph
+        pass
 
     def mix_in_ontology(self):
         if USE_FULL_MIXIN:

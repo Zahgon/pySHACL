@@ -23,7 +23,7 @@ class URIRefNativeWrapper(object):
 
     @property
     def uri(self):
-        return str(self.inner)
+        pass
 
     def __eq__(self, other):
         return self.inner.__eq__(other.inner)
@@ -44,7 +44,7 @@ class BNodeNativeWrapper(object):
 
     @property
     def identifier(self):
-        return str(self.inner)
+        pass
 
     def __eq__(self, other):
         return self.inner.__eq__(other.inner)
@@ -67,15 +67,15 @@ class LiteralNativeWrapper(object):
 
     @property
     def lexical(self):
-        return self.inner.value
+        pass
 
     @property
     def language(self):
-        return self.inner.language
+        pass
 
     @property
     def datatype(self):
-        return self.inner.datatype
+        pass
 
     def __eq__(self, other):
         return self.inner.__eq__(other.inner)
@@ -95,75 +95,36 @@ class IteratorNativeWrapper(object):
         self.it = it
 
     def it_next(self):
-        return next(self.it)
+        pass
 
 
 def _make_uriref(args):
-    uri = getattr(args, '0')
-    return URIRefNativeWrapper(uri)
+    pass
 
 
 def _make_bnode(args):
-    id_ = getattr(args, '0')
-    return BNodeNativeWrapper(id_)
+    pass
 
 
 def _make_literal(args):
-    lexical, dtype, lang = getattr(args, '0'), getattr(args, '1'), getattr(args, '2')
-    if isinstance(dtype, JSProxy):
-        as_native = getattr(dtype, '_native', None)
-        if as_native is not None:
-            dtype = as_native
-    return LiteralNativeWrapper(lexical, dtype, lang)
+    pass
 
 
 def _native_node_equals(args):
-    this, other = getattr(args, '0'), getattr(args, '1')
-    if isinstance(this, (URIRefNativeWrapper, BNodeNativeWrapper, LiteralNativeWrapper)):
-        this = this.inner
-    if isinstance(other, (URIRefNativeWrapper, BNodeNativeWrapper, LiteralNativeWrapper)):
-        other = other.inner
-    return this == other
+    pass
 
 
 def _native_graph_find(args):
     # args are: g, s, p, o
-    triple = [getattr(args, '0'), getattr(args, '1'), getattr(args, '2'), getattr(args, '3')]
-    wrapped_triples = []
-    for t in triple:
-        if isinstance(t, (GraphNativeWrapper, URIRefNativeWrapper, BNodeNativeWrapper, LiteralNativeWrapper)):
-            wrapped_triples.append(t.inner)
-        else:
-            wrapped_triples.append(t)
-    g, s, p, o = wrapped_triples[:4]
-    it = iter(g.triples((s, p, o)))
-    return IteratorNativeWrapper(it)
+    pass
 
 
 def _native_iterator_next(args):
-    arg0 = getattr(args, "0")
-    if isinstance(arg0, IteratorNativeWrapper):
-        arg0 = arg0.it
-    try:
-        spo_list = next(arg0)
-    except StopIteration:
-        return None
-    wrapped_list = []
-    for item in spo_list[:3]:
-        if isinstance(item, URIRef):
-            wrapped_list.append(URIRefNativeWrapper(item))
-        elif isinstance(item, BNode):
-            wrapped_list.append(BNodeNativeWrapper(item))
-        elif isinstance(item, Literal):
-            wrapped_list.append(LiteralNativeWrapper(item))
-        else:
-            raise RuntimeError("Bad item returned from iterator!")
-    return wrapped_list
+    pass
 
 
 def _pprint(args):
-    arg0 = getattr(args, '0')
-    pprint.pprint(arg0)
+    pass
 
 
 printJs = '''\

@@ -319,30 +319,7 @@ def validate_each(
 
 def with_metashacl_shacl_graph_cache(f):
     # noinspection PyPep8Naming
-    EMPTY = object()
-
-    @wraps(f)
-    def wrapped(*args, **kwargs):
-        graph_cache = getattr(wrapped, "graph_cache", None)
-        assert graph_cache is not None
-        if graph_cache is EMPTY:
-            import pickle
-
-            if getattr(sys, 'frozen', False):
-                # runs in a pyinstaller bundle
-                here_dir = sys._MEIPASS
-            else:
-                here_dir = os.path.dirname(__file__)
-            pickle_file = os.path.join(here_dir, "assets", "shacl-shacl.pickle")
-            with open(pickle_file, 'rb') as shacl_pickle:
-                u = pickle.Unpickler(shacl_pickle, fix_imports=False)
-                shacl_shacl_store, identifier = u.load()
-            shacl_shacl_graph = Graph(store=shacl_shacl_store, identifier=identifier)
-            setattr(wrapped, "graph_cache", shacl_shacl_graph)
-        return f(*args, **kwargs)
-
-    setattr(wrapped, "graph_cache", EMPTY)
-    return wrapped
+    pass
 
 
 @with_metashacl_shacl_graph_cache

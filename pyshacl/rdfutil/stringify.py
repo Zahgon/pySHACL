@@ -12,17 +12,7 @@ OWLsameAs = OWL.sameAs
 
 
 def with_dict_cache(f):
-    @wraps(f)
-    def wrapped(*args, **kwargs):
-        dict_cache = getattr(wrapped, "dict_cache", None)
-        assert dict_cache is not None
-        return f(*args, **kwargs)
-
-    dict_cache = getattr(wrapped, "dict_cache", None)
-    if dict_cache is None:
-        dict_cache = {}
-        setattr(wrapped, "dict_cache", dict_cache)
-    return wrapped
+    pass
 
 
 @with_dict_cache
@@ -186,20 +176,8 @@ def stringify_node(
 
 
 def stringify_graph(graph: rdflib.Graph):
-    string_builder = ""
-    t: Tuple[rdflib.term.Node, rdflib.term.Node, rdflib.term.Node]
-    for t in iter(graph):
-        n1, n2, n3 = t
-        node_string = stringify_node(graph, n1, ns_manager=graph.namespace_manager)
-        string_builder += node_string + ", "
-        node_string = stringify_node(graph, n2, ns_manager=graph.namespace_manager)
-        string_builder += node_string + ", "
-        node_string = stringify_node(graph, n3, ns_manager=graph.namespace_manager)
-        string_builder += node_string + "\n"
-    return string_builder
+    pass
 
 
 def match_blank_nodes(graph1: rdflib.Graph, bnode1: rdflib.BNode, graph2: rdflib.Graph, bnode2: rdflib.BNode):
-    string_1 = stringify_blank_node(graph1, bnode1)
-    string_2 = stringify_blank_node(graph2, bnode2)
-    return string_1 == string_2
+    pass
